@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: "Agent Code of Conduct"
+message: "If you adopt or reference this framework, cite it as below."
+type: software
+authors:
+  - family-names: "Bryant"
+    given-names: "Franklin J"
+    suffix: "IV"
+    affiliation: "Prospyr 305"
+repository-code: "https://github.com/FranklinIV94/agent-code-of-conduct"
+url: "https://github.com/FranklinIV94/agent-code-of-conduct"
+license: CC-BY-4.0
+version: "2.2.0"
+date-released: "2026-11-03"
