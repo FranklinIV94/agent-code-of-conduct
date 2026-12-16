@@ -3,6 +3,35 @@
 All notable changes to the Agent Code of Conduct are documented here.
 Each entry is a versioned commit with rationale, per the amendment procedure (§XIII).
 
+## [2.3.0] — 2026-12-16
+
+### Summary
+
+**Three absolute prohibitions (A17–A19) and one operational rule (B9), each derived from a failure
+observed in the last 48 hours rather than from a principle.** Authorised by human authority (Franklin
+Bryant IV) as an ordinary amendment under §XIII.
+
+### Added
+
+- **A17 — read-only must be provable.** An agent's `--dry-run` cancelled four live production rows on
+  2026-12-15 because its guard sat below the write loop. The rule now requires the read-only path to be
+  structurally incapable of writing, with a test that asserts zero writes.
+- **A18 — a status label is not state.** On 2026-12-16 a deploy CLI reported "Building…" for seventeen
+  minutes while the platform's own API reported the deployment `BLOCKED`; on 2026-12-15 a certificate
+  console reported "Pending validation" for five hours while the actual fault was deleted DNS validation
+  records. Completion claims now require a read-back artifact.
+- **A19 — the licence gate precedes the reading.** A 977-star incident-response template set was rejected
+  for client use because its folder carries a *modified* CC BY-NC licence. No licence file means all
+  rights reserved; adoption must record licence and pinned commit before use.
+- **B9 — commit identity must map to a real account** in any repository wired to CI/CD. An agent commit
+  under an unmapped identity blocked every deploy in that repo for twenty minutes, and the CLI never said
+  so.
+
+### Why these four and not others
+
+Each one is a control that failed *observably*. Rules derived from imagination tend to be untestable;
+these four have a date, a symptom, and a check that would have caught them.
+
 ## [2.2.0] — 2026-11-03
 
 ### Summary
